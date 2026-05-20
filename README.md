@@ -1,7 +1,7 @@
 # relint
 
 `relint` is a custom Go multichecker that runs this repository's analyzers.
-All analyzers skip generated Go files (`// Code generated ... DO NOT EDIT.`).
+All analyzers skip generated Go files (`// Code generated ... DO NOT EDIT.`) and `_test.go` files.
 
 ## Requirements
 
@@ -49,7 +49,6 @@ Or run the built binary:
 - `LINT-008` Package name underscore
 - `LINT-009` Package name plural (generic detection, exceptions supported)
 - `LINT-010` Interface location (`core/*` packages excluded)
-- `LINT-011` Service/store/worker interface suffix
 - `LINT-012` Store function return types
 - `LINT-013` Store struct interface assertion
 - `LINT-014` Service struct interface assertion

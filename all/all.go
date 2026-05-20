@@ -3,6 +3,7 @@ package all
 import (
 	"go/ast"
 	"go/token"
+	"strings"
 
 	"golang.org/x/tools/go/analysis"
 
@@ -23,7 +24,6 @@ import (
 	"github.com/daiteo/relint/rules/lint008"
 	"github.com/daiteo/relint/rules/lint009"
 	"github.com/daiteo/relint/rules/lint010"
-	"github.com/daiteo/relint/rules/lint011"
 	"github.com/daiteo/relint/rules/lint012"
 	"github.com/daiteo/relint/rules/lint013"
 	"github.com/daiteo/relint/rules/lint014"
@@ -66,7 +66,6 @@ var Analyzers = []*analysis.Analyzer{
 	lint008.Analyzer,
 	lint009.Analyzer,
 	lint010.Analyzer,
-	lint011.Analyzer,
 	lint012.Analyzer,
 	lint013.Analyzer,
 	lint014.Analyzer,
@@ -92,13 +91,12 @@ var Analyzers = []*analysis.Analyzer{
 
 func init() {
 	for i, analyzer := range Analyzers {
-		Analyzers[i] = wrapSkipGeneratedFiles(analyzer)
+		Analyzers[i] = wrapSkipIgnoredFiles(analyzer)
 	}
 }
 
-// wrapSkipGeneratedFiles ensures all analyzers ignore generated files
-// (for example testmain wrappers created by `go test` in GOCACHE).
-func wrapSkipGeneratedFiles(analyzer *analysis.Analyzer) *analysis.Analyzer {
+// wrapSkipIgnoredFiles ensures all analyzers ignore files outside relint's scope.
+func wrapSkipIgnoredFiles(analyzer *analysis.Analyzer) *analysis.Analyzer {
 	wrapped := *analyzer
 	originalRun := analyzer.Run
 
@@ -108,11 +106,11 @@ func wrapSkipGeneratedFiles(analyzer *analysis.Analyzer) *analysis.Analyzer {
 		}
 
 		filteredFiles := make([]*ast.File, 0, len(pass.Files))
-		generatedByFilename := make(map[string]bool)
+		ignoredByFilename := make(map[string]bool)
 		for _, f := range pass.Files {
 			filename := pass.Fset.File(f.Pos()).Name()
-			if ast.IsGenerated(f) {
-				generatedByFilename[filename] = true
+			if shouldIgnoreFile(filename, f) {
+				ignoredByFilename[filename] = true
 				continue
 			}
 			filteredFiles = append(filteredFiles, f)
@@ -128,7 +126,7 @@ func wrapSkipGeneratedFiles(analyzer *analysis.Analyzer) *analysis.Analyzer {
 		pass.Files = filteredFiles
 		pass.Report = func(d analysis.Diagnostic) {
 			if d.Pos != token.NoPos {
-				if file := pass.Fset.File(d.Pos); file != nil && generatedByFilename[file.Name()] {
+				if file := pass.Fset.File(d.Pos); file != nil && ignoredByFilename[file.Name()] {
 					return
 				}
 			}
@@ -143,4 +141,8 @@ func wrapSkipGeneratedFiles(analyzer *analysis.Analyzer) *analysis.Analyzer {
 	}
 
 	return &wrapped
+}
+
+func shouldIgnoreFile(filename string, file *ast.File) bool {
+	return strings.HasSuffix(filename, "_test.go") || ast.IsGenerated(file)
 }
