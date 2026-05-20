@@ -40,9 +40,36 @@ func run(pass *analysis.Pass) (interface{}, error) {
 		}
 
 		if count > 4 {
-			pass.Reportf(fn.Name.Pos(), "LINT-005: function %q has %d parameters, consider using a %sParams struct", fn.Name.Name, count, fn.Name.Name)
+			paramsStructName := suggestedParamsStructName(fn)
+			pass.Reportf(fn.Name.Pos(), "LINT-005: function %q has %d parameters, consider using a %s struct", fn.Name.Name, count, paramsStructName)
 		}
 	})
 
 	return nil, nil
+}
+
+func suggestedParamsStructName(fn *ast.FuncDecl) string {
+	if fn.Name.Name != "New" || fn.Type.Results == nil || len(fn.Type.Results.List) == 0 {
+		return fn.Name.Name + "Params"
+	}
+
+	resultName := resultTypeName(fn.Type.Results.List[0].Type)
+	if resultName == "" {
+		return fn.Name.Name + "Params"
+	}
+
+	return resultName + "Params"
+}
+
+func resultTypeName(expr ast.Expr) string {
+	switch expr := expr.(type) {
+	case *ast.Ident:
+		return expr.Name
+	case *ast.StarExpr:
+		return resultTypeName(expr.X)
+	case *ast.SelectorExpr:
+		return expr.Sel.Name
+	default:
+		return ""
+	}
 }
