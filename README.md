@@ -81,7 +81,7 @@ Rule-specific options are exposed as analyzer flags:
 - `-lint003.dot-notation` (default: empty)
 - `-lint007.exceptions` (default: `environment.Environment`)
 - `-lint008.excluded-suffixes` (default: `_test`)
-- `-lint009.exceptions` (default: `types,handlertypes,params`)
+- `-lint009.exceptions` (default: `*types,params`)
 - `-lint030.roots` (default: `core`)
 
 Examples:
@@ -91,7 +91,7 @@ Examples:
   -lint003.dot-notation="error=error.message,userId=user.id" \
   -lint007.exceptions="environment.Environment,foo.Status" \
   -lint008.excluded-suffixes="_test,_v2" \
-  -lint009.exceptions="types,models" \
+  -lint009.exceptions="*types,models" \
   -lint030.roots="core,shared" \
   ./...
 ```

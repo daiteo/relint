@@ -57,6 +57,9 @@ func run(pass *analysis.Pass) (interface{}, error) {
 		if !isLocal || importedRoot == "" || importedRoot == currentRoot {
 			return
 		}
+		if isAllowedProtectedRootImport(currentRoot, importPath) {
+			return
+		}
 
 		pass.Reportf(
 			spec.Path.Pos(),
@@ -79,6 +82,10 @@ func parseSet(v string) map[string]bool {
 		}
 	}
 	return out
+}
+
+func isAllowedProtectedRootImport(currentRoot, importPath string) bool {
+	return currentRoot == "core" && importPath == "daiteo.io/daiteo/types"
 }
 
 func packageRoot(pkgPath, modulePath string) (root string, allowBareLocalImports bool) {

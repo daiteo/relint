@@ -24,8 +24,8 @@ func init() {
 	Analyzer.Flags.StringVar(
 		&exceptionsFlag,
 		"exceptions",
-		"types,handlertypes,params",
-		"comma-separated list of package names exempt from the plural check",
+		"*types,params",
+		"comma-separated list of package names or *suffix patterns exempt from the plural check",
 	)
 }
 
@@ -44,7 +44,7 @@ func run(pass *analysis.Pass) (interface{}, error) {
 	exceptions := parseSet(exceptionsFlag)
 
 	pkgName := pass.Pkg.Name()
-	if !isPluralPackageName(pkgName) || exceptions[pkgName] {
+	if !isPluralPackageName(pkgName) || isExceptedPackageName(pkgName, exceptions) {
 		return nil, nil
 	}
 
@@ -60,6 +60,19 @@ func run(pass *analysis.Pass) (interface{}, error) {
 	})
 
 	return nil, nil
+}
+
+func isExceptedPackageName(name string, exceptions map[string]bool) bool {
+	for exception := range exceptions {
+		if exception == name {
+			return true
+		}
+		suffix, ok := strings.CutPrefix(exception, "*")
+		if ok && suffix != "" && strings.HasSuffix(name, suffix) {
+			return true
+		}
+	}
+	return false
 }
 
 func isPluralPackageName(name string) bool {
