@@ -16,6 +16,12 @@ func TestIsAllowedProtectedRootImport(t *testing.T) {
 			want:        true,
 		},
 		{
+			name:        "core can import daiteo permission store",
+			currentRoot: "core",
+			importPath:  "daiteo.io/daiteo/permissionstore",
+			want:        true,
+		},
+		{
 			name:        "core cannot import other daiteo packages",
 			currentRoot: "core",
 			importPath:  "daiteo.io/daiteo/model",

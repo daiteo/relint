@@ -85,7 +85,17 @@ func parseSet(v string) map[string]bool {
 }
 
 func isAllowedProtectedRootImport(currentRoot, importPath string) bool {
-	return currentRoot == "core" && importPath == "daiteo.io/daiteo/types"
+	if currentRoot != "core" {
+		return false
+	}
+
+	switch importPath {
+	case "daiteo.io/daiteo/permissionstore",
+		"daiteo.io/daiteo/types":
+		return true
+	default:
+		return false
+	}
 }
 
 func packageRoot(pkgPath, modulePath string) (root string, allowBareLocalImports bool) {
