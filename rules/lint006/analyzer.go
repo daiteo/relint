@@ -36,6 +36,10 @@ func run(pass *analysis.Pass) (interface{}, error) {
 
 	insp.Preorder(nodeFilter, func(n ast.Node) {
 		fn := n.(*ast.FuncDecl)
+		if !fn.Name.IsExported() {
+			return
+		}
+
 		if fn.Type.Results == nil {
 			return
 		}
