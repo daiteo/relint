@@ -2,6 +2,7 @@ package lint005
 
 import (
 	"go/ast"
+	"strings"
 
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/passes/inspect"
@@ -40,7 +41,7 @@ func run(pass *analysis.Pass) (interface{}, error) {
 		}
 
 		if count > 4 {
-			paramsStructName := suggestedParamsStructName(fn)
+			paramsStructName := suggestedParamsStructName(pass.Pkg.Name(), fn)
 			pass.Reportf(fn.Name.Pos(), "LINT-005: function %q has %d parameters, consider using a %s struct", fn.Name.Name, count, paramsStructName)
 		}
 	})
@@ -48,7 +49,7 @@ func run(pass *analysis.Pass) (interface{}, error) {
 	return nil, nil
 }
 
-func suggestedParamsStructName(fn *ast.FuncDecl) string {
+func suggestedParamsStructName(pkgName string, fn *ast.FuncDecl) string {
 	if fn.Name.Name != "New" || fn.Type.Results == nil || len(fn.Type.Results.List) == 0 {
 		return fn.Name.Name + "Params"
 	}
@@ -56,6 +57,9 @@ func suggestedParamsStructName(fn *ast.FuncDecl) string {
 	resultName := resultTypeName(fn.Type.Results.List[0].Type)
 	if resultName == "" {
 		return fn.Name.Name + "Params"
+	}
+	if strings.EqualFold(pkgName, resultName) {
+		return "Params"
 	}
 
 	return resultName + "Params"

@@ -50,7 +50,7 @@ Any function that accepts a `context.Context` MUST have it as the first paramete
 Functions with more than 4 parameters MUST be flagged. The message SHOULD suggest introducing a `{Name}Params` struct.
 
 **LINT-006 — Excessive return values**
-Functions with more than 2 return values MUST be flagged. The message SHOULD suggest introducing a `{Name}Result` struct.
+Functions with more than 3 return values MUST be flagged. The message SHOULD suggest introducing a `{Name}Result` struct.
 
 Exception: functions referenced by `fx.Provide(...)` are excluded from this rule.
 

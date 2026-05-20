@@ -10,6 +10,8 @@ func init() {
 	fx.Provide(LoadConfig)
 }
 
-func LoadConfig() (string, int, error) { return "", 0, nil } // ok - used in fx.Provide
+func LoadConfig() (string, int, bool, error) { return "", 0, false, nil } // ok - used in fx.Provide
 
-func ParseConfig() (string, int, error) { return "", 0, nil } // want `LINT-006: function "ParseConfig" has 3 return values, consider using a ParseConfigResult struct`
+func ParseConfig() (string, int, bool, error) { // want `LINT-006: function "ParseConfig" has 4 return values, consider using a ParseConfigResult struct`
+	return "", 0, false, nil
+}

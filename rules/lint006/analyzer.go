@@ -17,7 +17,7 @@ import (
 
 var Analyzer = &analysis.Analyzer{
 	Name:     "lint006",
-	Doc:      "LINT-006: functions with more than 2 return values should use a result struct",
+	Doc:      "LINT-006: functions with more than 3 return values should use a result struct",
 	Run:      run,
 	Requires: []*analysis.Analyzer{inspect.Analyzer},
 }
@@ -53,7 +53,7 @@ func run(pass *analysis.Pass) (interface{}, error) {
 			}
 		}
 
-		if count > 2 {
+		if count > 3 {
 			if fn.Recv == nil && exemptProvided[fn.Name.Name] {
 				return
 			}
