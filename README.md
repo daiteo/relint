@@ -57,7 +57,7 @@ Or run the built binary:
 - `LINT-017` `Require*`/`require*` middleware file naming in `*handler` packages
 - `LINT-018` Middleware naming outside `*handler` packages
 - `LINT-019` `FxModule` must be in `store.go` / `service.go` / `handler.go`
-- `LINT-020` `Err*` location in `types/errors.go`
+- `LINT-020` `Err*` location in `types/error.go`
 - `LINT-021` Store `RecordNotFound` sentinel return
 - `LINT-022` Handler route method file naming
 - `LINT-023` Route `Input`/`Output` type location in module-scoped `*handler` packages

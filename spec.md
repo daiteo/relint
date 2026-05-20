@@ -103,7 +103,7 @@ In packages whose names end with `store`, `service`, or `handler`, if a top-leve
 - `handler.go` for `*handler` packages.
 
 **LINT-020 — Error variable location (types package)**
-In `types` packages only, error variables prefixed with `Err` MUST be declared in `errors.go`. `Err*` variables declared in other files within `types` MUST be flagged. Non-`types` packages are excluded from this rule.
+In `types` packages only, error variables prefixed with `Err` MUST be declared in `error.go`. `Err*` variables declared in other files within `types` MUST be flagged. Non-`types` packages are excluded from this rule.
 
 **LINT-021 — RecordNotFound as typed error**
 In packages whose name contains `store`, direct `return` expressions of these known not-found sentinels are flagged:

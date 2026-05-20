@@ -14,7 +14,7 @@ import (
 
 var Analyzer = &analysis.Analyzer{
 	Name:     "lint020",
-	Doc:      "LINT-020: in types packages, error variables (Err...) must be defined in errors.go",
+	Doc:      "LINT-020: in types packages, error variables (Err...) must be defined in error.go",
 	Run:      run,
 	Requires: []*analysis.Analyzer{inspect.Analyzer},
 }
@@ -28,7 +28,7 @@ func run(pass *analysis.Pass) (interface{}, error) {
 	_ = insp
 
 	for _, f := range pass.Files {
-		if analysisutil.FileBasename(pass, f.Pos()) == "errors.go" {
+		if analysisutil.FileBasename(pass, f.Pos()) == "error.go" {
 			continue
 		}
 		checkFile(pass, f)
@@ -50,7 +50,7 @@ func checkFile(pass *analysis.Pass, f *ast.File) {
 			}
 			for _, name := range vs.Names {
 				if strings.HasPrefix(name.Name, "Err") {
-					pass.Reportf(name.Pos(), "LINT-020: error variable %q must be defined in errors.go", name.Name)
+					pass.Reportf(name.Pos(), "LINT-020: error variable %q must be defined in error.go", name.Name)
 				}
 			}
 		}
