@@ -15,10 +15,13 @@
 ## Publishing Procedure
 
 - Never publish from `main` or push directly to `main`.
-- If the current branch is `main`, create a feature branch first using the `codex/` prefix:
+- Never create a branch automatically during publish.
+- If the current branch is `main`, stop and ask the user which existing branch or branch name to use.
+- Publish only from the branch selected or confirmed by the user.
+- To inspect the current branch:
 
   ```sh
-  mise exec -- git switch -c codex/<short-description>
+  mise exec -- git branch --show-current
   ```
 
 - Inspect the working tree before staging:
@@ -41,7 +44,7 @@
   mise exec -- go test ./...
   ```
 
-- Push only the feature branch, with upstream tracking:
+- Push only the selected non-`main` branch, with upstream tracking:
 
   ```sh
   mise exec -- git push -u origin "$(mise exec -- git branch --show-current)"
