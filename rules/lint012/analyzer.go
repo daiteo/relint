@@ -27,6 +27,10 @@ func run(pass *analysis.Pass) (interface{}, error) {
 
 	insp.Preorder([]ast.Node{(*ast.FuncDecl)(nil)}, func(n ast.Node) {
 		fn := n.(*ast.FuncDecl)
+		if !fn.Name.IsExported() {
+			return
+		}
+
 		// Must be a method on a *XStore receiver
 		if fn.Recv == nil || len(fn.Recv.List) == 0 {
 			return

@@ -13,5 +13,5 @@ import (
 func TestAnalyzer(t *testing.T) {
 	_, thisFile, _, _ := runtime.Caller(0)
 	testdata := filepath.Join(filepath.Dir(thisFile), "..", "..", "example")
-	analysistest.Run(t, testdata, lint012.Analyzer, "lint012")
+	analysistest.Run(t, testdata, lint012.Analyzer, "lint012", "lint012store")
 }
