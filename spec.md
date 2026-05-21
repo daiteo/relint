@@ -73,6 +73,9 @@ Default configured exceptions: `*types`, `params`.
 **LINT-010 — Interface location**
 Only interfaces suffixed with `Service` or `Store` MUST be declared in a `types` package (i.e. a file whose package is `types`). `Service`/`Store` interface declarations found outside of a `types` package MUST be flagged. Exception: packages under `core/` are allowed to declare infrastructure `Service`/`Store` interfaces outside `types`. Other interfaces are allowed outside `types`.
 
+**LINT-011 — Single-line if headers**
+`if` and `else if` headers MUST fit on a single line. Any `if` statement whose header spans multiple lines before the opening `{` is flagged.
+
 **LINT-012 — Store function return types**
 In packages whose name contains `store`, methods on receivers suffixed `Store` MUST NOT return types from packages whose import path contains `core/model` (including pointers/slices of those types).
 

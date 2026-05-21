@@ -24,6 +24,7 @@ import (
 	"github.com/daiteo/relint/rules/lint008"
 	"github.com/daiteo/relint/rules/lint009"
 	"github.com/daiteo/relint/rules/lint010"
+	"github.com/daiteo/relint/rules/lint011"
 	"github.com/daiteo/relint/rules/lint012"
 	"github.com/daiteo/relint/rules/lint013"
 	"github.com/daiteo/relint/rules/lint014"
@@ -66,6 +67,7 @@ var Analyzers = []*analysis.Analyzer{
 	lint008.Analyzer,
 	lint009.Analyzer,
 	lint010.Analyzer,
+	lint011.Analyzer,
 	lint012.Analyzer,
 	lint013.Analyzer,
 	lint014.Analyzer,
