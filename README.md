@@ -70,6 +70,7 @@ Or run the built binary:
 - `LINT-030` Protected roots (default `core`) must not import sibling roots
 - `LINT-031` `httpapi` path params must be `lowerCamelCase`
 - `LINT-032` layer constructors must expose a single `New`
+- `LINT-033` Fictitious identifier placeholder
 
 See [spec.md](./spec.md) for full rule definitions.
 

@@ -173,3 +173,6 @@ Examples:
 In packages whose names end with `store`, `service`, or `<module>handler` (excluding package `handler`), exported top-level constructor functions prefixed with `New` MUST follow these rules:
 - the constructor name MUST be exactly `New` (for example `NewUserService` is flagged),
 - at most one exported `New*` constructor may be declared in the package.
+
+**LINT-033 — Fictitious identifier placeholder**
+Identifiers named `RelintFictitiousRule` MUST NOT be used.
