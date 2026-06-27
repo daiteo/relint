@@ -46,6 +46,7 @@ import (
 	"github.com/daiteo/relint/rules/lint030"
 	"github.com/daiteo/relint/rules/lint031"
 	"github.com/daiteo/relint/rules/lint032"
+	"github.com/daiteo/relint/rules/lint033"
 )
 
 // Analyzers is the list of all relint analyzers.
@@ -89,6 +90,7 @@ var Analyzers = []*analysis.Analyzer{
 	lint030.Analyzer,
 	lint031.Analyzer,
 	lint032.Analyzer,
+	lint033.Analyzer,
 }
 
 func init() {
