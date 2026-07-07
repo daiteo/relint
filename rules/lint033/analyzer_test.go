@@ -25,10 +25,10 @@ func TestAnalyzerAllowsInternalPrefixes(t *testing.T) {
 	testdata := filepath.Join(filepath.Dir(thisFile), "testdata")
 
 	lint033.Analyzer.Flags.Set("package", "daiteo.io/core/errors")
-	lint033.Analyzer.Flags.Set("internal-prefixes", "daiteo.io/")
+	lint033.Analyzer.Flags.Set("internal-prefixes", "daiteo.io/,go.temporal.io/sdk/temporal")
 	t.Cleanup(func() {
 		lint033.Analyzer.Flags.Set("package", "daiteo.io/core/errors")
-		lint033.Analyzer.Flags.Set("internal-prefixes", "daiteo.io/")
+		lint033.Analyzer.Flags.Set("internal-prefixes", "daiteo.io/,go.temporal.io/sdk/temporal")
 	})
 
 	analysistest.Run(t, testdata, lint033.Analyzer, "lint033internal")
