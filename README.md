@@ -70,6 +70,7 @@ Or run the built binary:
 - `LINT-030` Protected roots (default `core`) must not import sibling roots
 - `LINT-031` `httpapi` path params must be `lowerCamelCase`
 - `LINT-032` layer constructors must expose a single `New`
+- `LINT-033` raw external errors must be wrapped with the configured errors package
 
 See [spec.md](./spec.md) for full rule definitions.
 
@@ -82,6 +83,7 @@ Rule-specific options are exposed as analyzer flags:
 - `-lint008.excluded-suffixes` (default: `_test`)
 - `-lint009.exceptions` (default: `*types,params`)
 - `-lint030.roots` (default: `core`)
+- `-lint033.package` (default: `daiteo.io/core/errors`)
 
 Examples:
 
@@ -92,6 +94,7 @@ Examples:
   -lint008.excluded-suffixes="_test,_v2" \
   -lint009.exceptions="*types,models" \
   -lint030.roots="core,shared" \
+  -lint033.package="daiteo.io/core/errors" \
   ./...
 ```
 

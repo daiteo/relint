@@ -173,3 +173,10 @@ Examples:
 In packages whose names end with `store`, `service`, or `<module>handler` (excluding package `handler`), exported top-level constructor functions prefixed with `New` MUST follow these rules:
 - the constructor name MUST be exactly `New` (for example `NewUserService` is flagged),
 - at most one exported `New*` constructor may be declared in the package.
+
+**LINT-033 — Raw external error wrapping**
+The standard library `errors` package MUST NOT be imported. Code MUST use the configured errors package instead.
+
+Direct return expressions whose type is `error` and whose origin is an imported package other than the configured errors package MUST be flagged. Local variables assigned from such external error expressions are also flagged when returned directly.
+
+The allowed errors package is configurable via `-lint033.package`. Default configured package: `daiteo.io/core/errors`.
