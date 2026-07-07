@@ -4,11 +4,15 @@ import (
 	"go/ast"
 	"go/types"
 	"strconv"
+	"strings"
 
 	"golang.org/x/tools/go/analysis"
 )
 
-var allowedPackageFlag string
+var (
+	allowedPackageFlag   string
+	internalPrefixesFlag string
+)
 
 var Analyzer = &analysis.Analyzer{
 	Name: "lint033",
@@ -22,6 +26,12 @@ func init() {
 		"package",
 		"daiteo.io/core/errors",
 		"package allowed to create or wrap errors",
+	)
+	Analyzer.Flags.StringVar(
+		&internalPrefixesFlag,
+		"internal-prefixes",
+		"daiteo.io/",
+		"comma-separated import path prefixes treated as internal error sources",
 	)
 }
 
@@ -160,7 +170,20 @@ func isRawExternalError(pass *analysis.Pass, tainted map[*types.Var]bool, expr a
 }
 
 func isForbiddenPackage(pass *analysis.Pass, path string) bool {
-	return path != "" && path != pass.Pkg.Path() && path != allowedPackageFlag
+	return path != "" && path != pass.Pkg.Path() && path != allowedPackageFlag && !isInternalPackage(path)
+}
+
+func isInternalPackage(path string) bool {
+	for _, prefix := range strings.Split(internalPrefixesFlag, ",") {
+		prefix = strings.TrimSpace(prefix)
+		if prefix == "" {
+			continue
+		}
+		if strings.HasPrefix(path, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 func exprPackagePath(pass *analysis.Pass, expr ast.Expr) string {
