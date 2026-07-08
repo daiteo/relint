@@ -15,8 +15,8 @@ func TestAnalyzer(t *testing.T) {
 	testdata := filepath.Join(filepath.Dir(thisFile), "..", "..", "example")
 
 	t.Run("default_exceptions", func(t *testing.T) {
-		lint009.Analyzer.Flags.Set("exceptions", "*types,params")
-		analysistest.Run(t, testdata, lint009.Analyzer, "lint009", "lint009models", "lint009typesok", "lint009assettypesok", "lint009statusok", "lint009handlertypesok")
+		lint009.Analyzer.Flags.Set("exceptions", "*types,params,errors")
+		analysistest.Run(t, testdata, lint009.Analyzer, "lint009", "lint009models", "lint009typesok", "lint009assettypesok", "lint009statusok", "lint009handlertypesok", "lint009errorsok")
 	})
 
 	t.Run("types_not_excepted", func(t *testing.T) {
@@ -24,5 +24,5 @@ func TestAnalyzer(t *testing.T) {
 		analysistest.Run(t, testdata, lint009.Analyzer, "lint009typesbad")
 	})
 
-	t.Cleanup(func() { lint009.Analyzer.Flags.Set("exceptions", "*types,params") })
+	t.Cleanup(func() { lint009.Analyzer.Flags.Set("exceptions", "*types,params,errors") })
 }

@@ -24,7 +24,7 @@ func init() {
 	Analyzer.Flags.StringVar(
 		&exceptionsFlag,
 		"exceptions",
-		"*types,params",
+		"*types,params,errors",
 		"comma-separated list of package names or *suffix patterns exempt from the plural check",
 	)
 }

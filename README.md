@@ -47,7 +47,7 @@ Or run the built binary:
 - `LINT-006` Excessive return values
 - `LINT-007` Enum value prefix
 - `LINT-008` Package name underscore
-- `LINT-009` Package name plural (generic detection, exceptions supported)
+- `LINT-009` Package name plural (generic detection, `errors` exception supported)
 - `LINT-010` Interface location (`core/*` packages excluded)
 - `LINT-012` Store function return types
 - `LINT-013` Store struct interface assertion

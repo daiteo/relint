@@ -68,7 +68,7 @@ Package-name suffixes can be excluded from this check via configuration. Default
 Package names that are pluralized MUST NOT be used.
 
 The rule detects plural names generically (for example names ending with `s`), with configurable package-name exceptions. Exceptions support exact package names and leading `*` suffix patterns.
-Default configured exceptions: `*types`, `params`.
+Default configured exceptions: `*types`, `params`, `errors`.
 
 **LINT-010 — Interface location**
 Only interfaces suffixed with `Service` or `Store` MUST be declared in a `types` package (i.e. a file whose package is `types`). `Service`/`Store` interface declarations found outside of a `types` package MUST be flagged. Exception: packages under `core/` are allowed to declare infrastructure `Service`/`Store` interfaces outside `types`. Other interfaces are allowed outside `types`.
