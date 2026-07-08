@@ -180,4 +180,4 @@ The standard library `errors` package MUST NOT be imported. Code MUST use the co
 Direct return expressions whose type is `error` and whose origin is an imported package other than the configured errors package or a configured internal import path prefix MUST be flagged. Local variables assigned from such external error expressions are also flagged when returned directly.
 
 The allowed errors package is configurable via `-lint033.package`. Default configured package: `daiteo.io/core/errors`.
-Internal import path prefixes are configurable via `-lint033.internal-prefixes`. Default configured prefixes: `daiteo.io/`, `go.temporal.io/sdk/temporal`.
+Internal import path prefixes are configurable via `-lint033.internal-prefixes`. Default configured prefixes: `daiteo.io/`, `go.temporal.io/sdk/`.

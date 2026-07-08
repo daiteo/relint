@@ -30,7 +30,7 @@ func init() {
 	Analyzer.Flags.StringVar(
 		&internalPrefixesFlag,
 		"internal-prefixes",
-		"daiteo.io/,go.temporal.io/sdk/temporal",
+		"daiteo.io/,go.temporal.io/sdk/",
 		"comma-separated import path prefixes treated as internal error sources",
 	)
 }
