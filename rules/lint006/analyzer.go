@@ -1,6 +1,7 @@
 package lint006
 
 import (
+	"bytes"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -117,7 +118,7 @@ func buildModuleFxIndex(moduleRoot string) *moduleFxIndex {
 		}
 		if d.IsDir() {
 			base := d.Name()
-			if base == ".git" || base == ".idea" || base == "vendor" || base == "node_modules" {
+			if strings.HasPrefix(base, ".") || strings.HasPrefix(base, "_") || base == "testdata" || base == "vendor" || base == "node_modules" {
 				return filepath.SkipDir
 			}
 			return nil
@@ -125,7 +126,12 @@ func buildModuleFxIndex(moduleRoot string) *moduleFxIndex {
 		if !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
 			return nil
 		}
-		file, err := parser.ParseFile(fset, path, nil, 0)
+
+		src, err := os.ReadFile(path)
+		if err != nil || !bytes.Contains(src, []byte("fx.Provide")) {
+			return nil
+		}
+		file, err := parser.ParseFile(fset, path, src, 0)
 		if err != nil {
 			return nil
 		}
